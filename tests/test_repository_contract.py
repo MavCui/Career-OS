@@ -89,6 +89,15 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("source-only mode", text)
         self.assertIn("Keep target-specific interpretation out of the stable profile", text)
 
+    def test_project_deep_dive_has_required_map_and_boundaries(self) -> None:
+        text = skill_text("project-deep-dive")
+        for field in ("Priority", "Dimension", "Target signal", "Existing evidence", "Facts to confirm", "Next question"):
+            self.assertIn(field, text)
+        self.assertIn("three to five", text)
+        self.assertIn("Design Extension", text)
+        self.assertIn("source-only mode", text)
+        self.assertIn("one question at a time", text)
+
 
 if __name__ == "__main__":
     unittest.main()
