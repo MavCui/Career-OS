@@ -141,6 +141,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Never give feedback between questions", text)
         self.assertIn("career-state-protocol", text)
 
+    def test_live_interview_is_low_latency_and_safe(self) -> None:
+        text = skill_text("live-interview")
+        for token in ("Answer first", "Do not run full intake", "one sentence", "20-60 seconds", "If challenged"):
+            self.assertIn(token, text)
+        self.assertIn("Do not browse", text)
+        self.assertIn("known confirmed", text)
+
 
 if __name__ == "__main__":
     unittest.main()
