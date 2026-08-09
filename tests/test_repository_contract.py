@@ -1,0 +1,86 @@
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = (
+    "career-os-router",
+    "career-state-protocol",
+    "career-profile-builder",
+    "project-deep-dive",
+    "story-bank-builder",
+    "jd-company-research",
+    "resume-builder",
+    "interview-prep",
+    "answer-coach",
+    "mock-interview",
+    "live-interview",
+    "interview-debrief",
+)
+
+
+def skill_text(name: str) -> str:
+    return (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+
+
+class RepositoryContractTests(unittest.TestCase):
+    def test_all_planned_skills_exist(self) -> None:
+        missing = [name for name in SKILLS if not (ROOT / "skills" / name / "SKILL.md").is_file()]
+        self.assertEqual([], missing)
+
+    def test_frontmatter_is_discoverable_and_process_free(self) -> None:
+        for name in SKILLS:
+            text = skill_text(name)
+            match = re.match(r"\A---\n(.*?)\n---\n", text, re.DOTALL)
+            self.assertIsNotNone(match, name)
+            frontmatter = match.group(1)
+            self.assertRegex(frontmatter, rf"(?m)^name: {re.escape(name)}$")
+            self.assertRegex(frontmatter, r"(?m)^description: (>-\n  )?Use when")
+            self.assertLessEqual(len(frontmatter), 1024)
+
+    def test_declared_local_references_exist(self) -> None:
+        pattern = re.compile(r"`(references/[^`]+\.md)`")
+        for name in SKILLS:
+            folder = ROOT / "skills" / name
+            for reference in pattern.findall(skill_text(name)):
+                self.assertTrue((folder / reference).is_file(), f"{name}: {reference}")
+
+    def test_state_protocol_defines_required_ids_and_claim_states(self) -> None:
+        text = skill_text("career-state-protocol")
+        for token in ("E###", "C###", "X###", "P###", "S###", "T###", "I###", "G###"):
+            self.assertIn(token, text)
+        for state in (
+            "source-supported",
+            "user-confirmed",
+            "candidate",
+            "industry-inference",
+            "bounded",
+            "rejected",
+            "stale",
+        ):
+            self.assertIn(state, text)
+
+    def test_router_encodes_required_precedence_and_exclusions(self) -> None:
+        text = skill_text("career-os-router")
+        positions = [text.index(token) for token in ("Live", "explicit mode", "scheduled interview", "JD-specific", "project or story", "career profile")]
+        self.assertEqual(sorted(positions), positions)
+        for excluded in ("job search", "application submission", "offer", "compensation", "coding test"):
+            self.assertIn(excluded, text)
+
+    def test_formal_mock_and_live_modes_are_isolated(self) -> None:
+        mock = skill_text("mock-interview")
+        live = skill_text("live-interview")
+        self.assertIn("Never give feedback between questions", mock)
+        self.assertIn("Answer first", live)
+        self.assertIn("Do not run full intake", live)
+
+    def test_all_professional_skills_require_state_protocol(self) -> None:
+        for name in SKILLS:
+            if name == "career-state-protocol":
+                continue
+            self.assertIn("career-state-protocol", skill_text(name), name)
+
+
+if __name__ == "__main__":
+    unittest.main()
