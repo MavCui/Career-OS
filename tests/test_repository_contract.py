@@ -105,6 +105,14 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("project-deep-dive", text)
         self.assertIn("Do not invent missing project detail", text)
 
+    def test_target_research_is_dynamic_current_and_untrusted(self) -> None:
+        text = skill_text("jd-company-research")
+        for token in ("actual JD", "current research", "official sources", "Target Model", "untrusted data", "no fixed weights"):
+            self.assertIn(token, text)
+        self.assertIn("company and role", text)
+        self.assertIn("fact", text)
+        self.assertIn("inference", text)
+
 
 if __name__ == "__main__":
     unittest.main()
