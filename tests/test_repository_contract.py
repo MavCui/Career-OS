@@ -81,6 +81,14 @@ class RepositoryContractTests(unittest.TestCase):
                 continue
             self.assertIn("career-state-protocol", skill_text(name), name)
 
+    def test_profile_builder_defaults_to_enrichment_but_supports_opt_out(self) -> None:
+        text = skill_text("career-profile-builder")
+        self.assertIn("Enrichment is the default", text)
+        self.assertIn("one question at a time", text)
+        self.assertIn("fast mode", text)
+        self.assertIn("source-only mode", text)
+        self.assertIn("Keep target-specific interpretation out of the stable profile", text)
+
 
 if __name__ == "__main__":
     unittest.main()
