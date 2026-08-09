@@ -98,6 +98,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("source-only mode", text)
         self.assertIn("one question at a time", text)
 
+    def test_story_bank_is_coverage_driven_and_traceable(self) -> None:
+        text = skill_text("story-bank-builder")
+        for token in ("coverage", "30-second", "90-second", "follow-up risks", "use count", "C###"):
+            self.assertIn(token, text)
+        self.assertIn("project-deep-dive", text)
+        self.assertIn("Do not invent missing project detail", text)
+
 
 if __name__ == "__main__":
     unittest.main()
