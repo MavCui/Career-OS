@@ -120,6 +120,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Do not bind", text)
         self.assertIn("evidence gap", text)
 
+    def test_interview_prep_is_stage_specific_and_story_mapped(self) -> None:
+        text = skill_text("interview-prep")
+        for token in ("T###", "stage", "submitted resume", "question map", "story map", "consistency", "training plan"):
+            self.assertIn(token, text)
+        self.assertIn("Do not generate a generic question dump", text)
+        self.assertIn("Mandatory inputs", text)
+
 
 if __name__ == "__main__":
     unittest.main()
