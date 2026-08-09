@@ -148,6 +148,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Do not browse", text)
         self.assertIn("known confirmed", text)
 
+    def test_debrief_captures_memory_before_analysis_and_writes_back(self) -> None:
+        text = skill_text("interview-debrief")
+        for token in ("Memory capture", "chronological", "interviewer reactions", "story use count", "candidate", "write-back"):
+            self.assertIn(token, text)
+        self.assertIn("Do not analyze first", text)
+        self.assertIn("next-round", text)
+
 
 if __name__ == "__main__":
     unittest.main()
