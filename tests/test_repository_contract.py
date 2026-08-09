@@ -134,6 +134,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Do not add", text)
         self.assertIn("candidate's language", text)
 
+    def test_mock_interview_separates_practice_and_formal_modes(self) -> None:
+        text = skill_text("mock-interview")
+        for token in ("practice mode", "formal mock mode", "adaptive", "Hire Signal", "one question at a time", "self-assessment"):
+            self.assertIn(token, text)
+        self.assertIn("Never give feedback between questions", text)
+        self.assertIn("career-state-protocol", text)
+
 
 if __name__ == "__main__":
     unittest.main()
