@@ -113,6 +113,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("fact", text)
         self.assertIn("inference", text)
 
+    def test_resume_builder_enforces_claim_and_ats_audits(self) -> None:
+        text = skill_text("resume-builder")
+        for token in ("Master resume", "Targeted resume", "Claim audit", "ATS", "confirmed", "C###", "consistency"):
+            self.assertIn(token, text)
+        self.assertIn("Do not bind", text)
+        self.assertIn("evidence gap", text)
+
 
 if __name__ == "__main__":
     unittest.main()
