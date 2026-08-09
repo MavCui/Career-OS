@@ -155,6 +155,14 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Do not analyze first", text)
         self.assertIn("next-round", text)
 
+    def test_router_auto_chains_only_to_confirmation_gates(self) -> None:
+        text = skill_text("career-os-router")
+        for token in ("Deep-Dive Map scope", "high-risk Claim", "formal artifact", "minimum necessary", "auto-chain"):
+            self.assertIn(token, text)
+        for skill in SKILLS:
+            if skill not in ("career-os-router", "career-state-protocol"):
+                self.assertIn(skill, text)
+
 
 if __name__ == "__main__":
     unittest.main()
