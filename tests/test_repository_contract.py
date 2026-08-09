@@ -127,6 +127,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Do not generate a generic question dump", text)
         self.assertIn("Mandatory inputs", text)
 
+    def test_answer_coach_is_spoken_evidence_backed_and_length_aware(self) -> None:
+        text = skill_text("answer-coach")
+        for token in ("answer-first", "20-second", "60-second", "120-second", "spoken", "follow-up", "C###"):
+            self.assertIn(token, text)
+        self.assertIn("Do not add", text)
+        self.assertIn("candidate's language", text)
+
 
 if __name__ == "__main__":
     unittest.main()
