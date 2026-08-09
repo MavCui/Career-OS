@@ -1,7 +1,7 @@
 ---
 name: interview-debrief
 description: >-
-  Use immediately after a real or mock interview, or when reviewing interview notes, transcripts, questions, answers, interviewer reactions, feedback, and outcomes.
+  Use when debriefing immediately after a real or mock interview, or when reviewing interview notes, transcripts, questions, answers, interviewer reactions, feedback, and outcomes.
 ---
 
 # Interview Debrief
