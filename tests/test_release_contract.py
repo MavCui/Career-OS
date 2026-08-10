@@ -11,6 +11,7 @@ class ReleaseContractTests(unittest.TestCase):
     def test_release_documents_exist(self) -> None:
         for path in (
             "README.md",
+            "README_CN.md",
             "README_EN.md",
             "CHANGELOG.md",
             "docs/architecture.md",
@@ -21,11 +22,19 @@ class ReleaseContractTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_readmes_link_every_skill(self) -> None:
-        for readme_name in ("README.md", "README_EN.md"):
+        for readme_name in ("README.md", "README_CN.md"):
             text = (ROOT / readme_name).read_text(encoding="utf-8")
             for skill in SKILLS:
                 name = skill.parent.name
                 self.assertIn(f"skills/{name}/SKILL.md", text, f"{readme_name}: {name}")
+
+    def test_bilingual_readmes_are_cross_linked(self) -> None:
+        english = (ROOT / "README.md").read_text(encoding="utf-8")
+        chinese = (ROOT / "README_CN.md").read_text(encoding="utf-8")
+        legacy_english = (ROOT / "README_EN.md").read_text(encoding="utf-8")
+        self.assertIn("README_CN.md", english)
+        self.assertIn("README.md", chinese)
+        self.assertIn("README.md", legacy_english)
 
     def test_skill_core_files_remain_compact(self) -> None:
         for skill in SKILLS:

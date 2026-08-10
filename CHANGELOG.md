@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Made `README.md` the English repository homepage and added the synchronized Chinese edition at `README_CN.md`.
+- Kept `README_EN.md` as a compatibility link for existing visitors.
+
 ## 0.1.0 - 2026-08-10
 
 - Added the 12-skill Career OS V1 architecture.
