@@ -89,3 +89,7 @@ python3 -m unittest discover -s tests -v
 **V1 不包含：** 职位搜索、投递、Offer 与薪资谈判、编程题和笔试。
 
 **延伸阅读：** [架构](docs/architecture.md) · [Career State](docs/career-state.md) · [迁移指南](docs/migration.md) · [更新记录](CHANGELOG.md)
+
+## 许可证
+
+采用 [PolyForm Noncommercial 1.0.0](LICENSE) 许可：可用于个人、研究和教育等非商业用途，**禁止商用**。

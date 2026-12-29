@@ -89,3 +89,7 @@ The [evaluation method](docs/evaluation.md) treats an invented fact as an automa
 **Out of scope for V1:** job search, applications, offers and salary negotiation, coding tests and written exams.
 
 **Read further:** [Architecture](docs/architecture.md) · [Career State](docs/career-state.md) · [Migration](docs/migration.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+Source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Personal, research and educational use is allowed; **commercial use is not**.
