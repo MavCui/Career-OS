@@ -9,7 +9,7 @@
   </p>
 </p>
 
-[![CI](https://github.com/ZhanlinCui/Career-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/ZhanlinCui/Career-OS/actions/workflows/ci.yml)
+[![CI](https://github.com/MavCui/Career-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/MavCui/Career-OS/actions/workflows/ci.yml)
 
 Career OS is a cross-runtime, Markdown-first system of agent skills for high-standard career preparation. It turns scattered resumes, project material, job descriptions, and interview feedback into traceable, reusable, defensible career assets: a Career Profile, project dossiers, a Story Bank, targeted resume content, and interview practice.
 
@@ -72,7 +72,7 @@ The router may chain work automatically. It stops for confirmation at three poin
 Install the required folders under `skills/` into the skill directory for your agent runtime. Pair every professional skill with `career-state-protocol`; install the complete set plus `career-os-router` for the unified entry point.
 
 ```bash
-git clone https://github.com/ZhanlinCui/Career-OS.git
+git clone https://github.com/MavCui/Career-OS.git
 cp -R Career-OS/skills/* ~/.codex/skills/
 ```
 

@@ -9,7 +9,7 @@
   </p>
 </p>
 
-[![CI](https://github.com/ZhanlinCui/Career-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/ZhanlinCui/Career-OS/actions/workflows/ci.yml)
+[![CI](https://github.com/MavCui/Career-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/MavCui/Career-OS/actions/workflows/ci.yml)
 
 Career OS 是一套跨 Agent Runtime、以 Markdown 为核心的职业准备 Skill 系统。它将零散的履历、项目材料、JD 和面试反馈组织为一套可追溯、可复用、可防守的职业资产，用于建立 Career Profile、深挖项目、构建 Story Bank、生成定向简历，以及进行面试训练、模拟、速答和复盘。
 
@@ -72,7 +72,7 @@ Career Profile
 将所需目录安装到 Agent Runtime 的 Skill 目录。每次使用专业 Skill 时都应同时安装 `career-state-protocol`；需要统一入口时，安装全部 Skill 和 `career-os-router`。
 
 ```bash
-git clone https://github.com/ZhanlinCui/Career-OS.git
+git clone https://github.com/MavCui/Career-OS.git
 cp -R Career-OS/skills/* ~/.codex/skills/
 ```
 
