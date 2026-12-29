@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="./assets/readme-cover.webp" alt="Career OS: a staircase of documents tied by a red ribbon" width="100%">
+</p>
+
+<p align="center">
   <h1 align="center">Career OS</h1>
   <p align="center">The evidence-first Agent Skills system for serious career preparation.</p>
   <p align="center">

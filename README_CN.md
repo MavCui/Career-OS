@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="./assets/readme-cover-zh.webp" alt="Career OS：红丝带串起的文件阶梯" width="100%">
+</p>
+
+<p align="center">
   <h1 align="center">Career OS</h1>
   <p align="center">面向高标准职业发展的证据优先 Agent Skills 系统。</p>
   <p align="center">
